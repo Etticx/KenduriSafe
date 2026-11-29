@@ -15,6 +15,18 @@ const PERSONAS = {
   admin: { user: { role: 'admin', name: 'Admin' }, screen: () => 'admin' },
 };
 
+// phone status-bar clock in Malaysia time; set after mount so the server render never disagrees with the browser
+const myt = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit' }).format(new Date());
+function MytClock() {
+  const [t, setT] = useState('');
+  useEffect(() => {
+    setT(myt());
+    const id = setInterval(() => setT(myt()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="mt">{t}</span>;
+}
+
 export default function Shell() {
   const [s, d] = useReducer(reducer, START);
   const [ready, setReady] = useState(false);
@@ -62,7 +74,7 @@ export default function Shell() {
     <Store.Provider value={[s, d]}>
       <div className="stage">
         <div className="phone" ref={scroller}>
-          <div className="status" aria-hidden="true"><span>9:41</span><span className="mono">SecureKenduri</span><span className="batt" /></div>
+          <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>
           <div className="scr" key={s.screen + JSON.stringify(s.params)}><Screen /></div>
         </div>
 

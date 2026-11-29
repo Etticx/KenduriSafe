@@ -24,6 +24,7 @@
     overflow: hidden; background: var(--ivory); border: 10px solid var(--coal); border-radius: 46px; box-shadow: 0 30px 80px rgba(8, 8, 8, .18); }
   .status { display: flex; justify-content: space-between; align-items: center; height: 40px; padding: 0 26px; font-size: 13px; font-weight: 600; flex: none; }
   .status .mono { font-size: 10px; color: var(--ink-2); font-weight: 500; }
+  .status .mt { min-width: 38px; font-variant-numeric: tabular-nums; } /* holds its width before the time appears */
   .batt { width: 24px; height: 11px; border: 1.5px solid var(--coal); border-radius: 3px; background: linear-gradient(90deg, var(--coal) 70%, transparent 0) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat; }
   .scr { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; animation: scr-in var(--t-mid) var(--ease); }
 
