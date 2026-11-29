@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { reducer, START, total } from './reducer';
 import { Store, Icon } from './ui';
@@ -66,6 +67,7 @@ export default function Shell() {
         </div>
 
         <aside className="demo" aria-label="Demo controls">
+          <Link className="demo-home mono" href="/"><Icon name="back" size={16} /> Back to site</Link>
           <p className="eyebrow mono">Prototype controls</p>
           <p className="demo-note">Clickable prototype. No real accounts, codes or payments: any phone number and any 6-digit code work.</p>
 

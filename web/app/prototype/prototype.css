@@ -313,6 +313,8 @@
 
   /* demo controls beside the phone */
   .demo { position: sticky; top: 32px; width: 280px; padding: 24px; background: #fff; border: 1px solid var(--line); }
+  .demo-home { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: -12px 0 12px; color: var(--blue); font-size: 11px; }
+  .demo-home:hover { text-decoration: underline; }
   .demo-note, .demo-hint { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
   .demo-hint { margin-top: 8px; color: var(--warn); }
   .demo section { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
