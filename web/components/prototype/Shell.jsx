@@ -16,7 +16,9 @@ const PERSONAS = {
 };
 
 // phone status-bar clock in Malaysia time; set after mount so the server render never disagrees with the browser
-const myt = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit' }).format(new Date());
+// 12-hour like a phone status bar ("5:54", no AM/PM)
+const myt = () => new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit', hour12: true })
+  .formatToParts(new Date()).filter(p => p.type === 'hour' || p.type === 'minute').map(p => p.value).join(':');
 function MytClock() {
   const [t, setT] = useState('');
   useEffect(() => {
