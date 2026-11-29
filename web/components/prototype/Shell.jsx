@@ -22,9 +22,11 @@ const myt = () => new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpu
 function MytClock() {
   const [t, setT] = useState('');
   useEffect(() => {
-    setT(myt());
-    const id = setInterval(() => setT(myt()), 15000);
-    return () => clearInterval(id);
+    // tick exactly on each minute boundary, like a real phone (recomputed each time, so it never drifts)
+    let id;
+    const tick = () => { setT(myt()); id = setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };
+    tick();
+    return () => clearTimeout(id);
   }, []);
   return <span className="mt">{t}</span>;
 }
