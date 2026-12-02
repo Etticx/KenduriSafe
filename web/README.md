@@ -43,10 +43,14 @@ On a computer it shows a 390x844 phone with demo controls beside it; on a phone 
 - **Demo controls:** view as Host / Caterer / Admin, move the clock (14 days before, event day, 48 hours after),
   jump to any screen for screenshots, reset.
 
+- **Language:** EN / BM switch on the welcome screen and in the demo controls. All app text goes through
+  `t()` in `components/prototype/ui.jsx`; the Bahasa Melayu lives in `components/prototype/ms.js`, keyed by the English.
+
 Nothing is real: any phone number and any 6-digit code work, and no payment is made. The demo is kept in the
 viewer's own browser (localStorage). The money rules (deposit, invoice cap, auto-release, 80/20 split,
 dispute freeze, headcount lock) live in `components/prototype/reducer.js` and are checked by:
 
 ```
 node components/prototype/reducer.check.mjs
+node components/prototype/ms.check.mjs     # every English string has a BM translation
 ```
