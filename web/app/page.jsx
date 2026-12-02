@@ -72,9 +72,9 @@ export default function Page() {
             </article>
             <article className="step" style={{ '--i': '1', '--img': 'url(/assets/step-compare.jpg)', '--pos': 'center 35%' }}>
               <div className="step-top"><span className="mono">02 / 03</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
-              <h3>Compare what actually matters</h3>
-              <p>See each caterer&rsquo;s halal certificate, hygiene grade, menu packages and reviews from real hosts, side by side.</p>
-              <div className="step-ui"><span className="chip ok">&#10003; Halal (JAKIM)</span><span className="chip ok">&#10003; Hygiene grade A</span><span className="chip ok">&#10003; Food handlers trained</span><span className="chip">4.8 &#9733; &middot; 126 reviews</span></div>
+              <h3>See exactly how they were checked</h3>
+              <p>Every caterer passes eKYC with a live face check, SSM or LHDN registration, a bank name match and a Semak Mule check. Compare packages and reviews from real bookings side by side.</p>
+              <div className="step-ui"><span className="chip ok">&#10003; Face check (eKYC)</span><span className="chip ok">&#10003; SSM / LHDN</span><span className="chip ok">&#10003; Bank name match</span><span className="chip ok">&#10003; Semak Mule</span><span className="chip">4.8 &#9733; &middot; 126 reviews</span></div>
             </article>
             <article className="step" style={{ '--i': '2', '--img': 'url(/assets/step-book.jpg)', '--pos': 'center 60%' }}>
               <div className="step-top"><span className="mono">03 / 03</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div>
