@@ -345,6 +345,28 @@ export const MS = {
   'Starts at this booking’s {n} guests. It updates when the host changes their RSVP.': 'Bermula dengan {n} tetamu tempahan ini. Ia dikemas kini apabila tuan rumah menukar RSVP.',
   'Example amounts per pax. You set your own.': 'Contoh kuantiti setiap pax. Anda tetapkan sendiri.',
 
+  // admin checklist
+  'Verification queue': 'Barisan pengesahan',
+  'Admin · 1 application waiting': 'Admin · 1 permohonan menunggu',
+  'Approved. Verified badge is live.': 'Diluluskan. Lencana disahkan sudah aktif.',
+  'Rejected. The caterer has been told why.': 'Ditolak. Katerer sudah dimaklumkan sebabnya.',
+  'Automatic checks': 'Semakan automatik',
+  'Face matched to IC photo, head-turn liveness passed': 'Wajah sepadan dengan gambar IC, ujian pusing kepala lulus',
+  'SSM registration': 'Pendaftaran SSM',
+  'LHDN registration (home-based)': 'Pendaftaran LHDN (dari rumah)',
+  'Checks by a person': 'Semakan oleh manusia',
+  'Phone': 'Telefon',
+  'I checked both on Semak Mule. No police reports linked.': 'Saya sudah semak kedua-duanya di Semak Mule. Tiada laporan polis berkaitan.',
+  'AI, then you': 'AI, kemudian anda',
+  'Run web scan': 'Jalankan imbasan web',
+  'Searching news, forums and social posts for “{name}”': 'Mencari berita, forum dan media sosial untuk “{name}”',
+  'Food review group post, 2025. Positive.': 'Hantaran kumpulan ulasan makanan, 2025. Positif.',
+  'Thread recommending home caterers. Neutral mention.': 'Bebenang mengesyorkan katerer rumah. Sebutan neutral.',
+  'The scan found no scam reports. It only flags; you decide.': 'Imbasan tidak menemui laporan penipuan. Ia hanya menanda; anda yang memutuskan.',
+  'I reviewed these results myself.': 'Saya sudah menyemak keputusan ini sendiri.',
+  'Approve and give badge': 'Luluskan dan beri lencana',
+  'Reject application': 'Tolak permohonan',
+
   // the 5 verification checks (data.js)
   'eKYC + live face check': 'eKYC + semakan wajah langsung',
   'IC scan matched to a live selfie': 'Imbasan IC dipadankan dengan swafoto langsung',
