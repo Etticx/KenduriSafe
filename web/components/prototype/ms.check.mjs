@@ -7,7 +7,8 @@ import { CHECKS, REVIEWS, STATUS, REASONS } from './data.js';
 
 const dir = new URL('.', import.meta.url);
 const keys = new Set([...CHECKS.flat(), ...REVIEWS.map(r => r.text), ...Object.values(STATUS), ...REASONS]); // data shown through t(variable)
-for (const f of readdirSync(dir).filter(f => f.endsWith('.jsx'))) {
+const files = [...readdirSync(dir).filter(f => f.endsWith('.jsx')), '../Planner.jsx']; // Planner is shared with the site
+for (const f of files) {
   for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1].replace(/\\'/g, "'"));
 }
 const holes = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
