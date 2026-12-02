@@ -42,6 +42,10 @@ export const CHECKS = [
   ['Background scan', 'Web scan for scam reports, reviewed by our team'],
 ];
 
+// booking status chips, and dispute reasons (stored in English as part of the case record; shown through t())
+export const STATUS = { agreed: 'Deposit due', active: 'Protected', received: 'Food received', complete: 'Complete', dispute: 'In dispute' };
+export const REASONS = ['Food ran short', 'Arrived late', 'Food quality or hygiene', 'Not what the menu said', 'Caterer did not show up'];
+
 // what the demo clock shows at each phase
 export const PHASES = ['3 months before the event', '14 days before the event', 'Event day', '48 hours after the event'];
 

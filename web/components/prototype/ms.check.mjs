@@ -3,10 +3,10 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { MS } from './ms.js';
-import { CHECKS, REVIEWS } from './data.js';
+import { CHECKS, REVIEWS, STATUS, REASONS } from './data.js';
 
 const dir = new URL('.', import.meta.url);
-const keys = new Set([...CHECKS.flat(), ...REVIEWS.map(r => r.text)]); // data shown through t(variable)
+const keys = new Set([...CHECKS.flat(), ...REVIEWS.map(r => r.text), ...Object.values(STATUS), ...REASONS]); // data shown through t(variable)
 for (const f of readdirSync(dir).filter(f => f.endsWith('.jsx'))) {
   for (const m of readFileSync(new URL(f, dir), 'utf8').matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)) keys.add(m[1].replace(/\\'/g, "'"));
 }
