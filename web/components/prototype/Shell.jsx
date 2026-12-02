@@ -77,7 +77,7 @@ export default function Shell() {
   return (
     <Store.Provider value={[s, d]}>
       <div className="stage">
-        <div className="phone" ref={scroller}>
+        <div className="phone" ref={scroller} lang={s.lang === 'ms' ? 'ms' : 'en'}>
           <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>
           <div className="scr" key={s.screen + JSON.stringify(s.params)}><Screen /></div>
         </div>
