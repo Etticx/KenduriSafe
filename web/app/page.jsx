@@ -102,7 +102,7 @@ export default function Page() {
             <a className="card" href="#">
               <div className="card-photo">
                 <img src="/assets/buffet.jpg" alt="Buffet dishes kept warm in food warmers" loading="lazy" />
-                <div className="badges"><span className="badge mono">Halal</span><span className="badge grade mono">Grade A</span></div>
+                <div className="badges"><span className="badge grade mono">&#10003; Verified</span></div>
               </div>
               <div className="card-body">
                 <h3>Dapur Mak Long</h3>
@@ -117,7 +117,7 @@ export default function Page() {
             <a className="card" href="#">
               <div className="card-photo">
                 <img src="/assets/beriyani.jpg" alt="Mutton biryani in a clay pot" loading="lazy" />
-                <div className="badges"><span className="badge mono">Halal</span><span className="badge grade mono">Grade A</span></div>
+                <div className="badges"><span className="badge grade mono">&#10003; Verified</span></div>
               </div>
               <div className="card-body">
                 <h3>Seri Rasa Catering</h3>
@@ -132,7 +132,7 @@ export default function Page() {
             <a className="card" href="#">
               <div className="card-photo">
                 <img style={{ 'objectPosition': 'center 78%' }} src="/assets/rendang.jpg" alt="Rice with beef rendang and side dishes" loading="lazy" />
-                <div className="badges"><span className="badge mono">Halal</span><span className="badge grade mono">Grade A</span></div>
+                <div className="badges"><span className="badge grade mono">&#10003; Verified</span></div>
               </div>
               <div className="card-body">
                 <h3>Rumah Rendang</h3>
@@ -147,7 +147,7 @@ export default function Page() {
             <a className="card" href="#">
               <div className="card-photo">
                 <img src="/assets/nasi-lemak.jpg" alt="Nasi lemak served on a banana leaf" loading="lazy" />
-                <div className="badges"><span className="badge mono">Halal</span><span className="badge grade mono">Grade A</span></div>
+                <div className="badges"><span className="badge grade mono">&#10003; Verified</span></div>
               </div>
               <div className="card-body">
                 <h3>Selera Kampung</h3>
