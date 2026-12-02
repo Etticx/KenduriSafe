@@ -79,8 +79,8 @@ export default function Page() {
             <article className="step" style={{ '--i': '2', '--img': 'url(/assets/step-book.jpg)', '--pos': 'center 60%' }}>
               <div className="step-top"><span className="mono">03 / 03</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div>
               <h3>Book and lock the date</h3>
-              <p>Pay your deposit through SecureKenduri and get the menu, pax and price confirmed in writing. No more verbal deals.</p>
-              <div className="step-ui"><span className="chip ok">&#10003; Deposit paid</span><span className="chip ok">&#10003; Menu confirmed</span><span className="chip">Sat, 14 Mar &middot; 300 pax</span></div>
+              <p>Pay a 50% deposit that Curlec holds, not the caterer, and get the menu, pax and price confirmed in writing. No more verbal deals.</p>
+              <div className="step-ui"><span className="chip ok">&#10003; Deposit held by Curlec</span><span className="chip ok">&#10003; Menu confirmed</span><span className="chip">Sat, 14 Mar &middot; 300 pax</span></div>
             </article>
           </div>
         </div>
