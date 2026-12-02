@@ -101,6 +101,7 @@
 
   /* welcome: dotted shield, headline lines rise out of their masks like the site hero */
   .welcome { display: flex; flex-direction: column; }
+  .welcome-top { display: flex; justify-content: space-between; align-items: flex-start; }
   .welcome-art { display: block; width: 150px; aspect-ratio: 1; margin: 4px 0 8px -10px; }
   .welcome-title .line { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
   .welcome-title .line > span { display: inline-block; transform: translateY(110%); animation: rise .8s var(--ease) .1s forwards; }
