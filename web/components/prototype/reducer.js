@@ -2,6 +2,7 @@
 // follows the group plan (Curlec holds it, SecureKenduri only says when to release). Pure, so it can be checked in Node.
 
 export const START = {
+  lang: 'en',        // 'en' or 'ms' (Bahasa Melayu)
   screen: 'welcome', params: {}, history: [],
   user: null,        // { role: 'host' | 'caterer' | 'admin', name, phone, catererId? }
   after: null,       // where to go once sign-up finishes (e.g. back to the booking the guest started)
@@ -23,7 +24,8 @@ function onBooking(s, f) { return s.booking ? { ...s, booking: f(s.booking) } : 
 export function reducer(s, a) {
   switch (a.type) {
     case 'load': return { ...START, ...a.state };
-    case 'reset': return START;
+    case 'reset': return { ...START, lang: s.lang }; // a fresh demo keeps the chosen language
+    case 'lang': return { ...s, lang: a.lang };
     case 'go': return { ...s, screen: a.screen, params: a.params || {}, history: [...s.history, { screen: s.screen, params: s.params }].slice(-30) };
     case 'back': {
       const h = s.history.at(-1);

@@ -312,6 +312,13 @@
   .hits li + li { border-top: 1px solid var(--line); animation-delay: .12s; }
   .hits .mono { display: block; font-size: 10px; color: var(--blue); }
 
+  /* EN / BM switch */
+  .lang { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); background: #fff; }
+  .lang button { min-width: 48px; min-height: 44px; font: 500 12px var(--font-mono), monospace; letter-spacing: .06em; background: none; border: 0; cursor: pointer; transition: background var(--t-fast), color var(--t-fast); }
+  .lang button + button { border-left: 1px solid var(--line); }
+  .lang button.on { background: var(--blue); color: #fff; }
+  .demo .lang { display: grid; }
+
   /* demo controls beside the phone */
   .demo { position: sticky; top: 32px; width: 280px; padding: 24px; background: #fff; border: 1px solid var(--line); }
   .demo-home { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: -12px 0 12px; color: var(--blue); font-size: 11px; }

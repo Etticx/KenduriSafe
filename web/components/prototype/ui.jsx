@@ -1,13 +1,36 @@
 'use client';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { rm } from './data';
+import { MS } from './ms';
 
 export const Store = createContext(null);
-// [state, dispatch, go]: go(screen, params) pushes a screen, go(-1) goes back
+// [state, dispatch, go, t]: go(screen, params) pushes a screen, go(-1) goes back;
+// t(english, vars) returns the Bahasa Melayu version when BM is on (the English text is the key)
 export function useProto() {
   const [s, d] = useContext(Store);
   const go = (screen, params) => d(screen === -1 ? { type: 'back' } : { type: 'go', screen, params });
-  return [s, d, go];
+  const t = (en, v) => {
+    const out = s.lang === 'ms' ? MS[en] ?? en : en;
+    return v ? out.replace(/\{(\w+)\}/g, (_, k) => v[k]) : out;
+  };
+  return [s, d, go, t];
+}
+
+// dates in the current language, e.g. "Sun, 14 Mar 2027" / "Ahd, 14 Mac 2027"
+export const fmtDay = (iso, lang, opts = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) =>
+  new Date(iso + 'T00:00').toLocaleDateString(lang === 'ms' ? 'ms-MY' : 'en-MY', opts);
+
+// EN / BM switch, on the welcome screen and in the demo controls
+export function LangToggle({ className = '' }) {
+  const [s, d] = useProto();
+  return (
+    <div className={`lang ${className}`} role="radiogroup" aria-label="Language / Bahasa">
+      {[['en', 'EN'], ['ms', 'BM']].map(([id, label]) => (
+        <button key={id} role="radio" aria-checked={(s.lang || 'en') === id} className={(s.lang || 'en') === id ? 'on' : ''}
+          onClick={() => d({ type: 'lang', lang: id })} lang={id}>{label}</button>
+      ))}
+    </div>
+  );
 }
 
 export const reduced = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,10 +62,10 @@ export function Icon({ name, size = 20, label }) {
 
 // top app bar: back button (when there is somewhere to go back to), title, optional right slot
 export function Bar({ title, right, back = true }) {
-  const [s, , go] = useProto();
+  const [s, , go, t] = useProto();
   return (
     <header className="bar">
-      {back && s.history.length ? <button className="icon-btn" onClick={() => go(-1)} aria-label="Back"><Icon name="back" /></button> : <span className="icon-gap" />}
+      {back && s.history.length ? <button className="icon-btn" onClick={() => go(-1)} aria-label={t('Back')}><Icon name="back" /></button> : <span className="icon-gap" />}
       <p className="bar-title">{title}</p>
       {right || <span className="icon-gap" />}
     </header>
@@ -82,26 +105,28 @@ export function Money({ value, className }) {
 
 // released (solid blue) / held by Curlec (soft blue) / not paid yet (grey); segments scale in with transform
 export function MoneyBar({ total, paid, released }) {
+  const [, , , t] = useProto();
   const pct = v => (total ? v / total : 0);
   return (
     <div className="mbar">
-      <div className="mbar-track" role="img" aria-label={`${rm(released)} released to caterer, ${rm(paid - released)} held by Curlec, ${rm(total - paid)} not paid yet`}>
+      <div className="mbar-track" role="img" aria-label={t('{a} released to caterer, {b} held by Curlec, {c} not paid yet', { a: rm(released), b: rm(paid - released), c: rm(total - paid) })}>
         <span className="mbar-held" style={{ transform: `scaleX(${pct(paid)})` }} />
         <span className="mbar-paid" style={{ transform: `scaleX(${pct(released)})` }} />
       </div>
       <dl className="mbar-legend">
-        <div><dt className="mono"><i className="sw sw-paid" />Released</dt><dd><Money value={released} /></dd></div>
-        <div><dt className="mono"><i className="sw sw-held" />Held by Curlec</dt><dd><Money value={paid - released} /></dd></div>
-        <div><dt className="mono"><i className="sw" />Not paid yet</dt><dd><Money value={total - paid} /></dd></div>
+        <div><dt className="mono"><i className="sw sw-paid" />{t('Released')}</dt><dd><Money value={released} /></dd></div>
+        <div><dt className="mono"><i className="sw sw-held" />{t('Held by Curlec')}</dt><dd><Money value={paid - released} /></dd></div>
+        <div><dt className="mono"><i className="sw" />{t('Not paid yet')}</dt><dd><Money value={total - paid} /></dd></div>
       </dl>
     </div>
   );
 }
 
 export function Steps({ n, of, label }) {
+  const [, , , t] = useProto();
   return (
     <div className="steps">
-      <p className="mono">Step {n} of {of} · {label}</p>
+      <p className="mono">{t('Step {n} of {of}', { n, of })} · {label}</p>
       <div className="steps-bar" aria-hidden="true">{Array.from({ length: of }, (_, i) => <i key={i} className={i < n ? 'on' : ''} />)}</div>
     </div>
   );

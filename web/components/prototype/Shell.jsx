@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { reducer, START, total } from './reducer';
-import { Store, Icon } from './ui';
+import { Store, Icon, LangToggle } from './ui';
 import { PHASES } from './data';
 import { SCREENS } from './screens';
 
@@ -86,6 +86,11 @@ export default function Shell() {
           <Link className="demo-home mono" href="/"><Icon name="back" size={16} /> Back to site</Link>
           <p className="eyebrow mono">Prototype controls</p>
           <p className="demo-note">Clickable prototype. No real accounts, codes or payments: any phone number and any 6-digit code work.</p>
+
+          <section>
+            <p className="mono demo-h">App language</p>
+            <LangToggle />
+          </section>
 
           <section>
             <p className="mono demo-h">View as</p>
