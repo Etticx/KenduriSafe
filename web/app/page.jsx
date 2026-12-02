@@ -15,7 +15,7 @@ export default function Page() {
           <Nav />
 
           <h1 aria-label="Every kenduri deserves a caterer you can trust."><span className="line"><span>Every <Rotator /> deserves</span></span><span className="line"><span>a caterer <span className="s">you can trust.</span></span></span></h1>
-          <p className="lede">Find verified halal caterers, check their hygiene ratings and real reviews, and book the right one for your kenduri in minutes.</p>
+          <p className="lede">Book verified caterers, agree everything in writing, and pay in stages. Your money is only released as each part of the job is done.</p>
           <div className="ctas">
             <a className="btn btn-primary mono" href="#">Find a caterer <span aria-hidden="true">&rarr;</span></a>
             <a className="btn btn-ghost mono" href="/for-caterers">List your business
