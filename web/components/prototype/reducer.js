@@ -43,8 +43,9 @@ export function reducer(s, a) {
         paid: 0, released: 0, pending: 0, receipts: [], status: 'agreed', photos: false, dispute: null, review: null,
       },
     };
-    // headcount can change until it locks 14 days before
-    case 'pax': return s.phase > 0 ? s : onBooking(s, b => ({ ...b, pax: Math.max(50, a.pax) }));
+    // headcount can change until it locks 14 days before, but never below what's already paid
+    // shortcut: blocks the drop instead of refunding the difference; a real app would refund through Curlec
+    case 'pax': return s.phase > 0 ? s : onBooking(s, b => ({ ...b, pax: Math.max(50, a.pax, Math.ceil(b.paid / b.price)) }));
     case 'pay': return onBooking(s, b => {
       let n = { ...b, paid: b.paid + a.amount, status: b.status === 'agreed' ? 'active' : b.status };
       if (n.paid >= total(n) && n.pending) { const p = n.pending; n = release({ ...n, pending: 0 }, p); } // 100% secured: pending invoices auto-release
