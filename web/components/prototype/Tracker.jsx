@@ -98,8 +98,10 @@ export function Tracker() {
             <h3>{t('Final 20%, automatically')}</h3>
             {b.status === 'complete' ? <p>{t('All {amt} released. Thank you for booking safely.', { amt: rm(sum) })}</p>
               : b.status === 'dispute' ? <p>{t('Frozen while the dispute is reviewed.')}</p>
+              : s.phase >= 2 && !b.photos ? <p>{t('Nothing is released without delivery photos. If the caterer didn’t show up, raise a dispute.')}</p>
               : <p>{t('Releases on its own if nobody raises a dispute. Nobody can hold the caterer’s money hostage.')}</p>}
-            {b.status === 'received' && <button className="link-btn" onClick={() => go('dispute')}>{t('Something wrong? Raise a dispute')}</button>}
+            {/* from event day on, including when the caterer never delivered */}
+            {s.phase >= 2 && (b.status === 'active' || b.status === 'received') && <button className="link-btn" onClick={() => go('dispute')}>{t('Something wrong? Raise a dispute')}</button>}
           </li>
         </ol>
 

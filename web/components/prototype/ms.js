@@ -190,6 +190,7 @@ export const MS = {
   'Final 20%, automatically': 'Baki 20%, secara automatik',
   'All {amt} released. Thank you for booking safely.': 'Kesemua {amt} dilepaskan. Terima kasih kerana menempah dengan selamat.',
   'Frozen while the dispute is reviewed.': 'Dibekukan semasa pertikaian disemak.',
+  'Nothing is released without delivery photos. If the caterer didn’t show up, raise a dispute.': 'Tiada wang dilepaskan tanpa gambar penghantaran. Jika katerer tidak datang, buat pertikaian.',
   'Releases on its own if nobody raises a dispute. Nobody can hold the caterer’s money hostage.': 'Dilepaskan sendiri jika tiada pertikaian. Tiada sesiapa boleh menahan wang katerer.',
   'Something wrong? Raise a dispute': 'Ada masalah? Buat pertikaian',
   'Close': 'Tutup',

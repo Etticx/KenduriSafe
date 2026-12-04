@@ -62,8 +62,9 @@ export function reducer(s, a) {
     case 'skip': {
       const phase = Math.min(3, s.phase + 1);
       let n = { ...s, phase };
-      // event day passes: main payment auto-releases at midnight, then the final 20% after 48 hours with no dispute
-      if (phase === 3) n = onBooking(n, b => (b.status === 'active' || b.status === 'received') && b.paid >= total(b)
+      // event day passes: main payment auto-releases at midnight, then the final 20% after 48 hours with no dispute.
+      // Never without delivery photos: a caterer who didn't show up gets nothing automatically.
+      if (phase === 3) n = onBooking(n, b => (b.status === 'active' || b.status === 'received') && b.paid >= total(b) && b.photos
         ? { ...release(b, total(b)), status: 'complete' } : b);
       return n;
     }

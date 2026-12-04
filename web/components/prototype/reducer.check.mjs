@@ -19,8 +19,8 @@ assert.deepEqual([s.booking.released, s.booking.pending], [5000, 500]);
 s = reducer(s, { type: 'pay', amount: 5000 });
 assert.deepEqual([s.booking.paid, s.booking.released, s.booking.pending], [10000, 5500, 0]);
 
-// "Makanan Diterima" releases everything except the final 20%; 48 hours later the rest goes out
-s = reducer(s, { type: 'received' });
+// delivery photos, then "Makanan Diterima" releases everything except the final 20%; 48 hours later the rest goes out
+s = reducer(reducer(s, { type: 'photos' }), { type: 'received' });
 assert.equal(s.booking.released, 8000);
 s = [1, 2, 3].reduce(st => reducer(st, { type: 'skip' }), s);
 assert.deepEqual([s.booking.released, s.booking.status], [10000, 'complete']);
@@ -29,6 +29,12 @@ assert.deepEqual([s.booking.released, s.booking.status], [10000, 'complete']);
 let d = run(...base, { type: 'pay', amount: 10000 }, { type: 'received' }, { type: 'dispute', dispute: { reason: 'Food ran short' } });
 d = [1, 2, 3].reduce(st => reducer(st, { type: 'skip' }), d);
 assert.deepEqual([d.booking.released, d.booking.status], [8000, 'dispute']);
+
+// a caterer who never uploads delivery photos is not paid when the clock passes; the host can still dispute
+let ns = run(...base, { type: 'pay', amount: 5000 }, { type: 'skip' }, { type: 'pay', amount: 5000 }, { type: 'skip' }, { type: 'skip' });
+assert.deepEqual([ns.booking.released, ns.booking.status], [0, 'active']);
+ns = reducer(ns, { type: 'dispute', dispute: { reason: 'Caterer did not show up' } });
+assert.equal(ns.booking.status, 'dispute');
 
 // headcount locks once the clock reaches 14 days before
 let p = run(...base, { type: 'skip' }, { type: 'pax', pax: 600 });
