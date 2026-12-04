@@ -112,6 +112,8 @@ export function startHeroScene(box) {
     const paths = pal.map(() => new Path2D()); // batch dots by colour: one fill per colour instead of one per dot
     for (let c = 0; c < cols; c++) {
       const vc = c + c0, X = vc * cell / H, fadeIn = pal === FIRE ? 1 : Math.min(1.15, .7 + vc / vcols * .5); // greyer left, bluer right (not for fireworks)
+      // fireworks repaint ~30 times a second: skip columns no burst reaches (same test fireworks() makes per dot)
+      if (pal === FIRE && !G.fw.some(([x, , R]) => Math.abs(X - x) <= R + .03)) continue;
       for (let r = 0; r < rows; r++) {
         // desktop: scene drawn at 80% size, anchored bottom-right so it stays clear of the headline; phones: full size
         let v = SCENE[i](xR - (xR - X) / G.scale, 1 - (1 - r * cell / H) / G.scale, xR, t, c, r, X, r * cell / H);
