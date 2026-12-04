@@ -8,7 +8,7 @@ They look and behave the same; the shared parts now live in one place.
 ```
 cd web
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:5173
 npm run build    # production build (all three pages are prerendered as static)
 ```
 
