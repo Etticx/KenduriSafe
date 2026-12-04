@@ -48,9 +48,9 @@ On a computer it shows a 390x844 phone with demo controls beside it; on a phone 
 
 Nothing is real: any phone number and any 6-digit code work, and no payment is made. The demo is kept in the
 viewer's own browser (localStorage). The money rules (deposit, invoice cap, auto-release, 80/20 split,
-dispute freeze, headcount lock) live in `components/prototype/reducer.js` and are checked by:
+dispute freeze, headcount lock, no payout without delivery photos) live in `components/prototype/reducer.js`.
+Check them, and that every English string has a BM translation, with:
 
 ```
-node components/prototype/reducer.check.mjs
-node components/prototype/ms.check.mjs     # every English string has a BM translation
+npm test
 ```

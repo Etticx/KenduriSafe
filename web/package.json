@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev -p 5173",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node components/prototype/reducer.check.mjs && node components/prototype/ms.check.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",
