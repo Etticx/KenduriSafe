@@ -8,7 +8,8 @@ export const cell = 3;
 export function dither(cv, f) {
   const ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   if (!w || !h) return;
-  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  // resizing re-creates the canvas, so only do it when the size changed (not on every animation frame)
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const paths = PAL.map(() => new Path2D());
   for (let r = 0; r * cell < h; r++) for (let c = 0; c * cell < w; c++) {
