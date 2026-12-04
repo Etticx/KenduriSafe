@@ -1,10 +1,10 @@
 // Landing-page hero art: orange fireworks bursting behind a dotted feast table, plus one hanging ketupat.
 // Ported as-is from kendurisafe.html; startHeroScene(box) draws into #mtn and returns a cleanup function.
+// Same palette, dither pattern and dot size as the rest of the dot art.
+import { PAL, BAYER, cell } from './dither';
+
 export function startHeroScene(box) {
   const hero = box.parentElement;
-  // ivory -> grey-blue haze -> saturated royal blue, the ramp the dither picks between
-  const PAL = ['#FEFEFD', '#EEF1F5', '#DDE3EA', '#C9D2DD', '#B3C0D2', '#8EA9DE', '#6B95EE', '#4A80F2', '#2F6BF0', '#1F5BE0', '#154ECD'];
-  const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
 
   // seeded 2D value noise for the dot texture, so it looks the same every load
   let seed = 7;
@@ -20,7 +20,6 @@ export function startHeroScene(box) {
 
   // Kenduri scene, back to front: fireworks (animated), the feast table; plus one hanging ketupat.
   // Units are canvas heights (Y 0 top .. 1 bottom); xR is the right edge, so the scene hugs the right and leaves the text side open.
-  const cell = 3;
   const frac = x => x - Math.floor(x);
   const clamp = v => Math.max(0, Math.min(1, v));
   const hang = f => .45 + .55 * Math.sqrt(Math.max(0, 1 - (2 * f - 1) ** 2)); // one scallop of a cloth edge
