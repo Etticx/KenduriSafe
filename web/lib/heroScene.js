@@ -6,20 +6,17 @@ export function startHeroScene(box) {
   const PAL = ['#FEFEFD', '#EEF1F5', '#DDE3EA', '#C9D2DD', '#B3C0D2', '#8EA9DE', '#6B95EE', '#4A80F2', '#2F6BF0', '#1F5BE0', '#154ECD'];
   const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
 
-  // seeded value noise (1D for ridgelines, 2D for rock texture) so it looks the same every load
+  // seeded 2D value noise for the dot texture, so it looks the same every load
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const N = Array.from({ length: 512 }, rnd);
   const sm = f => f * f * (3 - 2 * f);
-  const noise = x => { const i = Math.floor(x), t = sm(x - i); return N[i & 511] * (1 - t) + N[(i + 1) & 511] * t; };
   const h2 = (i, j) => N[(i + N[j & 511] * 512 | 0) & 511];
   const noise2 = (x, y) => {
     const i = Math.floor(x), j = Math.floor(y), tx = sm(x - i), ty = sm(y - j);
     const a = h2(i, j) * (1 - tx) + h2(i + 1, j) * tx, b = h2(i, j + 1) * (1 - tx) + h2(i + 1, j + 1) * tx;
     return a * (1 - ty) + b * ty;
   };
-  // ridged noise (1-|n|) gives a jagged, rocky ridgeline
-  const fbm = x => { let s = 0, a = .55, fr = 1; for (let o = 0; o < 5; o++) { s += a * (1 - Math.abs(2 * noise(x * fr + o * 31) - 1)); a *= .48; fr *= 2.2; } return s; };
 
   // Kenduri scene, back to front: fireworks (animated), the feast table; plus one hanging ketupat.
   // Units are canvas heights (Y 0 top .. 1 bottom); xR is the right edge, so the scene hugs the right and leaves the text side open.
