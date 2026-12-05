@@ -3,14 +3,7 @@
 The landing, About and For caterers pages, ported from the static HTML files in the repo root.
 They look and behave the same; the shared parts now live in one place.
 
-## Run it
-
-```
-cd web
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build (all three pages are prerendered as static)
-```
+To install and run it, see the [README in the repo root](../README.md).
 
 ## Where things are
 
