@@ -76,7 +76,7 @@
 
   /* closing call to action band */
   .cta { padding: 96px 0; background: var(--blue); color: #fff; }
-  .cta .sub { color: rgba(255, 255, 255, .78); }
+  .cta p.sub { color: #fff; } /* solid white like the headline (7:1 on the blue); p.sub beats each page's grey .sub */
   .cta .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .cta .btn-primary { background: var(--ivory); color: var(--blue); border-color: var(--ivory); }
   .cta .btn-primary:hover { background: #eef3fd; }
