@@ -77,12 +77,18 @@ export default function Shell() {
   return (
     <Store.Provider value={[s, d]}>
       <div className="stage">
+        {/* phones only: the app fills the screen, so the way back and the demo controls need their own strip */}
+        <div className="ptop">
+          <Link className="mono" href="/"><Icon name="back" size={16} /> Site</Link>
+          <span className="mono">Prototype</span>
+          <a className="mono" href="#demo">Demo controls <Icon name="next" size={14} /></a>
+        </div>
         <div className="phone" ref={scroller} lang={s.lang === 'ms' ? 'ms' : 'en'}>
           <div className="status" aria-hidden="true"><MytClock /><span className="mono">SecureKenduri</span><span className="batt" /></div>
           <div className="scr" key={s.screen + JSON.stringify(s.params)}><Screen /></div>
         </div>
 
-        <aside className="demo" aria-label="Demo controls">
+        <aside className="demo" id="demo" aria-label="Demo controls">
           <Link className="demo-home mono" href="/"><Icon name="back" size={16} /> Back to site</Link>
           <p className="eyebrow mono">Prototype controls</p>
           <p className="demo-note">Clickable prototype. No real accounts, codes or payments: any phone number and any 6-digit code work.</p>
