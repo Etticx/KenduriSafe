@@ -12,7 +12,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    // data-scroll-behavior keeps the smooth scroll (globals.css) working through Next.js link clicks
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
