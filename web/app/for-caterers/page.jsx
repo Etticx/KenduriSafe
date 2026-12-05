@@ -4,8 +4,6 @@ import DitherArt from '@/components/DitherArt';
 import Planner from '@/components/Planner';
 import './caterers.css';
 
-export const metadata = { title: 'SecureKenduri for caterers — Get paid before you cook' };
-
 export default function Page() {
   return (
     <div className="p-caterers">

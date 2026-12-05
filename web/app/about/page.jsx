@@ -4,8 +4,6 @@ import DitherArt from '@/components/DitherArt';
 import ChatPhone from '@/components/ChatPhone';
 import './about.css';
 
-export const metadata = { title: 'About SecureKenduri — Protection for hosts, certainty for caterers' };
-
 export default function Page() {
   return (
     <div className="p-about">

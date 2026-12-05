@@ -3,8 +3,6 @@ import HeroScene from '@/components/HeroScene';
 import Rotator from '@/components/Rotator';
 import './home.css';
 
-export const metadata = { title: 'SecureKenduri — Book trusted kenduri caterers' };
-
 export default function Page() {
   return (
     <div className="p-home">
