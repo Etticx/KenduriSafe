@@ -70,7 +70,7 @@
 
   /* featured caterers */
   .feat-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; }
-  .link { color: var(--blue); }
+  .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); } /* 44px tap target */
   .link:hover { text-decoration: underline; }
   .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s; }

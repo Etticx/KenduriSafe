@@ -35,7 +35,7 @@
   .stat + .stat { border-left: 1px solid var(--line); }
   .stat b { font-size: clamp(36px, 3.6vw, 52px); font-weight: 500; letter-spacing: -.04em; color: var(--blue); }
   .stat p { color: var(--ink-2); line-height: 1.5; font-size: 15px; }
-  .src { margin-top: auto; font-size: 11px; color: var(--ink-2); }
+  .src { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin-top: auto; font-size: 11px; color: var(--ink-2); } /* 44px tap target */
   .src:hover { color: var(--blue); }
 
   /* dotted phone with a one-sided chat: bubbles appear one by one, the caterer starts typing, then goes quiet */
