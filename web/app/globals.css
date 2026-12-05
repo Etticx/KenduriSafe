@@ -88,12 +88,16 @@
 
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
-    .links { gap: 8px; }
+    nav { gap: 8px; }
+    .links { gap: 4px; } /* logo + Book now + menu must fit a 320px screen */
+    .links .btn-sm { min-height: 44px; }
     .links a:not(.btn), .dd { display: none; } /* phones: the links move into the menu below */
-    .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--coal); background: none; border: 0; cursor: pointer; }
+    .menu-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-right: -10px; color: var(--coal); background: none; border: 0; cursor: pointer; }
     .mnav.open { display: block; position: absolute; left: -16px; right: -16px; top: 100%; z-index: 40; padding: 4px 16px 12px; background: var(--ivory); border-bottom: 1px solid var(--line); box-shadow: 0 18px 40px rgba(8, 8, 8, .08); animation: fade-up .2s ease-out; }
     .mnav a { display: flex; align-items: center; min-height: 52px; font-size: 17px; border-top: 1px solid var(--line); }
     .mnav a:first-child { border-top: 0; }
     .mnav a[aria-current] { color: var(--blue); }
     .logo { min-height: 44px; } /* a full-size tap target */
   }
+  .links .btn-sm { white-space: nowrap; }
+  @media (max-width: 359px) { .links .btn-sm { padding: 0 10px; } .links .btn-sm span { display: none; } } /* smallest phones (320px): drop the arrow */
