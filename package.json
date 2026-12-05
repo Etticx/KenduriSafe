@@ -1,0 +1,13 @@
+{
+  "name": "securekenduri",
+  "private": true,
+  "description": "SecureKenduri website and app prototype (ENT600). The app lives in web/; these scripts run it from the repo root.",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "postinstall": "npm --prefix web install",
+    "dev": "npm --prefix web run dev --",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web run start",
+    "test": "npm --prefix web test"
+  }
+}
