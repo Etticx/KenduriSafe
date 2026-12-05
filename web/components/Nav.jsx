@@ -5,8 +5,14 @@ import { useEffect, useRef, useState } from 'react';
 // Main nav with the Caterers mega menu: opens on hover (short delay, so passing over it doesn't flash it),
 // on click/tap and from the keyboard; Escape, a click outside or focus leaving closes it.
 export default function Nav({ current }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), [menu, setMenu] = useState(false);
   const dd = useRef(null), btn = useRef(null), timer = useRef(0);
+  useEffect(() => {
+    if (!menu) return;
+    const key = e => { if (e.key === 'Escape') setMenu(false); };
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, [menu]);
   const set = v => { clearTimeout(timer.current); setOpen(v); };
   const later = (v, ms) => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(v), ms); };
   const hover = () => matchMedia('(hover: hover)').matches;
@@ -49,6 +55,18 @@ export default function Nav({ current }) {
         <Link href="/for-caterers" aria-current={here('caterers')}>For caterers</Link>
         <Link href="/about" aria-current={here('about')}>About</Link>
         <Link className="btn btn-primary btn-sm mono" href="/prototype">Book now <span aria-hidden="true">&rarr;</span></Link>
+        <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu(!menu)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <path d={menu ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+          </svg>
+        </button>
+      </div>
+      {/* phones: the links above are hidden, so they live in this drop-down instead */}
+      <div id="mnav" className={menu ? 'mnav open' : 'mnav'} onClick={e => e.target.closest('a') && setMenu(false)}>
+        <Link href="/#how">How it works</Link>
+        <Link href="/for-caterers" aria-current={here('caterers')}>For caterers</Link>
+        <Link href="/about" aria-current={here('about')}>About</Link>
+        <Link href="/prototype">Try the app prototype</Link>
       </div>
     </nav>
   );
